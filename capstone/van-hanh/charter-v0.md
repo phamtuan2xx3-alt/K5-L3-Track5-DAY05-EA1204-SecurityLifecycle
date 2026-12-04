@@ -8,7 +8,23 @@
 
 ## Vai trò
 
-Điền ở Ngày 5: chép bảng RACI nhóm làm ở Ngày 2 vào đây (bắt buộc cho Checkpoint 1). Ngày 12 rà lại.
+Bảng RACI kế thừa từ kết quả Lab 2 của nhóm GI ngày 01/12/2026.
+
+| Quyết định                                                     | TGĐ | CT HĐ | TK VH | TK TC | MKT | Steward | DPO | DE |
+| ----------------------------------------------------------------- | ---- | ------ | ----- | ----- | --- | ------- | --- | -- |
+| Đổi hệ số cước theo tuyến                                  |      | I      | A     | C     | I   | C       |     | R  |
+| Đổi đơn vị tiền hoặc cách tổng hợp doanh thu theo kênh | I    | C      | I     | A     | C   | C       |     | R  |
+| Dùng số điện thoại hành khách cho SMS khuyến mãi         |      | I      | A     |       | R   | C       | C   | C  |
+| Chia sẻ dữ liệu chuyến đi cho đối tác bên ngoài         | I    | A      | C     |       | R   | C       | C   | I  |
+| Mua công cụ catalog 2 tỷ đồng mỗi năm                      | A    | R      | I     | C     | I   | C       | C   | C  |
+
+TGĐ: Tổng giám đốc; CT HĐ: Chủ tịch Hội đồng dữ liệu; TK VH: Trưởng khối Vận hành; TK TC: Trưởng khối Tài chính; MKT: Trưởng Marketing; Steward: Data Steward của mảng; DPO: Nhân sự bảo vệ dữ liệu cá nhân; DE: Trưởng Data Engineering.
+
+A: Chịu trách nhiệm cuối cùng và phê duyệt; R: Thực hiện; C: Được tham vấn; I: Được thông báo.
+
+Mỗi quyết định có đúng một A. Data Engineering thực hiện trách nhiệm kỹ thuật, không thay thế quyền quyết định của Data Owner.
+
+Nguồn: [RACI 5 quyết định – Lab Ngày 2, nhóm GI](https://github.com/Nguyenvantung04/K5-L3-Track5-DAY02-GI-GovernanceCouncil/blob/main/ngay-02/lab-hoi-dong.md#raci-5-quy%E1%BA%BFt-%C4%91%E1%BB%8Bnh).
 
 ## Glossary & catalog
 
@@ -34,13 +50,21 @@
 
 ## Phân loại, truy cập và vòng đời
 
-- Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-- Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-- Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-- Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-- Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
-- Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-- Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
+- Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI):
+  * Công khai (CONG_KHAI): Được lưu, truyền, chia sẻ và sử dụng trong công cụ AI sau khi được phép công bố.
+  * Nội bộ (NOI_BO): Lưu trên hệ thống nội bộ, truyền qua kênh được phê duyệt, chỉ chia sẻ cho nhân sự có nhu cầu nghiệp vụ; chỉ sử dụng công cụ AI được doanh nghiệp cho phép.
+  * Mật (MAT): Mã hóa khi lưu và truyền, giới hạn người truy cập, che hoặc token hóa thông tin cá nhân khi chia sẻ; không đưa dữ liệu gốc vào công cụ AI công cộng.
+  * Hạn chế (HAN_CHE): Mã hóa, kiểm soát truy cập chặt chẽ theo vai trò và mục đích, ghi nhật ký truy cập, chỉ chia sẻ khi được phê duyệt; không dán dữ liệu gốc vào công cụ AI công cộng.
+- Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): Áp dụng hai trục phân loại độc lập. Dữ liệu cá nhân cơ bản mặc định được đề xuất xếp lớp Mật; dữ liệu cá nhân nhạy cảm mặc định được đề xuất xếp lớp Hạn chế. Dữ liệu quan trọng và cốt lõi phải được đánh giá theo tiêu chí pháp lý tương ứng và áp dụng biện pháp bảo vệ phù hợp. DPO và Pháp chế xác minh phân loại pháp lý; không mặc định đồng nhất lớp bảo mật nội bộ với phân loại pháp lý.
+- Ai duyệt phân loại một trường mới, và trong bao lâu: Data Steward đề xuất phân loại, DPO và Pháp chế tham vấn khi có yếu tố pháp lý, Data Owner phê duyệt trong vòng 2 ngày làm việc. Data Custodian triển khai biện pháp bảo vệ tương ứng. Trường chưa được phân loại phải áp dụng mức bảo vệ thận trọng và chưa được đưa vào sử dụng chính thức.
+- Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: Kết hợp RBAC và ABAC. RBAC xác định quyền theo vai trò; ABAC kiểm tra mục đích, ca làm việc và điều kiện nghiệp vụ. Ví dụ Y09: từ chối Lan mở chat gốc lúc 18:05 vì đã hết ca lúc 18:00 và chat gốc thuộc lớp Hạn chế. Chuyển phiếu đã che CS-0917 cho Minh đang trực ca tối, ghi log quyết định và theo dõi trách nhiệm phản hồi khách trước 18:30.
+- Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: Data Owner phê duyệt quyền truy cập theo mục đích nghiệp vụ, tham vấn DPO khi liên quan đến dữ liệu cá nhân. Data Custodian thực thi và ghi nhật ký. Rà soát quyền định kỳ mỗi tháng và rà ngoài lịch khi nhân sự nghỉ việc, chuyển vị trí hoặc thay đổi nhiệm vụ. Quyền theo ca hết hiệu lực khi kết thúc ca.
+- Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích:
+  * Công khai: Lưu trên hệ thống được phép, hiển thị và phân tích dữ liệu đã được duyệt công bố.
+  * Nội bộ: Kiểm soát truy cập, giới hạn hiển thị theo vai trò, phân tích trong môi trường nội bộ.
+  * Mật: Mã hóa khi lưu và truyền, che thông tin cá nhân khi hiển thị, token hóa hoặc tổng hợp khi phân tích.
+  * Hạn chế: Mã hóa với khóa được quản lý riêng, giới hạn truy cập theo mục đích, mặc định không hiển thị dữ liệu gốc nếu không có quyền, ưu tiên dữ liệu đã ẩn danh hoặc tổng hợp khi phân tích.
+- Khóa token và khóa mã hóa do ai giữ, ở đâu: Bộ phận An toàn thông tin chịu trách nhiệm quản lý khóa mã hóa trong hệ thống KMS chuyên dụng. Khóa token hoặc bảng ánh xạ token được quản lý trong kho bảo mật riêng, tách biệt với dữ liệu nghiệp vụ. Data Engineering không được tự ý truy xuất khóa hoặc đảo ngược token. Mọi hoạt động sử dụng, thay đổi và thu hồi khóa phải được phân quyền và ghi nhật ký.
 - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: Lịch lưu giữ cho 10 tập dữ liệu nằm tại [`ngay-05/lich-luu-giu.csv`](../../ngay-05/lich-luu-giu.csv). Các tập có sàn luật không đặt ngắn hơn sàn (chứng từ kế toán ghi sổ 120 tháng theo NĐ 174/2016/NĐ-CP Điều 13; hợp đồng chuyến đi điện tử 36 tháng theo NĐ 158/2024/NĐ-CP điểm c khoản 2 Điều 18; GSHT 12 tháng và camera người lái xe 3 tháng theo TT 71/2024/TT-BCA khoản 5 Điều 11; nhật ký đăng nhập 12 tháng theo NĐ 53/2022/NĐ-CP khoản 3 Điều 27); tập không có sàn luật đặt theo mục đích sử dụng và công bố trước khi thu theo Luật 19/2023/QH15 Điều 16, 17, 20. Data Owner nghiệp vụ ký lệnh xóa hoặc ẩn danh sau khi kiểm tra không vướng lệnh giữ; Data Engineering/IT thực thi và ghi biên bản/nhật ký xóa (chỉ lưu tên tập, năm, số dòng, thời gian, người duyệt, người chạy, không giữ lại dữ liệu gốc) vào kho nhật ký kiểm toán chỉ đọc. Trưởng ban Pháp chế có quyền đặt và gỡ lệnh giữ pháp lý bằng văn bản; dữ liệu đang giữ pháp lý không được xóa dù đã quá hạn.
 - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: Với `anh_cccd_tai_xe` (DLCN nhạy cảm theo NĐ 356/2025/NĐ-CP điểm i khoản 1 Điều 4), CaseCo cần lưu tối đa bao lâu sau khi tài xế ngừng hợp tác (tính từ ngày nghỉ việc thay vì cuối năm tạo) để đáp ứng kiểm tra hợp đồng/thuế mà không giữ quá mục đích; đồng thời đề nghị xác nhận hạn lưu công bố cho `anh_khuon_mat_tai_xe` (6 tháng), `diem_gps_tho` (6 tháng), `chat_ho_tro` và `ghi_am_tong_dai` (24 tháng).
 
