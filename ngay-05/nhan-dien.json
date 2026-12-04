@@ -1,20 +1,82 @@
 {
-  "_ghi_chu": "Bộ nhận diện khởi đầu: chỉ có EMAIL và SDT dạng đơn giản. Nhóm sửa SDT và thêm CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI. Mỗi bộ: loai, mau (danh sách regex Python), diem (0–1), ngu_canh (từ đứng trước làm tăng điểm), loai_tru (từ đứng trước làm giảm điểm), kiem_tra (luhn | ma_tinh_cccd | bỏ trống). Ghi nguồn của mỗi bộ vào ngay-05/lab-5.md.",
+  "_ghi_chu": "Bộ nhận diện đầy đủ 6 loại bắt buộc (EMAIL, SDT, CCCD, BIEN_SO, STK, THE) và 2 loại mở rộng (HO_TEN, DIA_CHI). Điểm nền, ngữ cảnh, loại trừ và kiểm tra (luhn, ma_tinh_cccd) được tinh chỉnh trên tập dev.",
   "nguong": 0.5,
   "nhan_dien": [
     {
       "loai": "EMAIL",
       "mau": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"],
-      "diem": 0.9,
+      "diem": 0.95,
       "ngu_canh": [],
-      "loai_tru": []
+      "loai_tru": [],
+      "kiem_tra": ""
     },
     {
       "loai": "SDT",
-      "mau": ["\\b0\\d{9}\\b"],
-      "diem": 0.6,
-      "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
-      "loai_tru": []
+      "mau": [
+        "(?<!\\d)(?:\\(\\+84\\)|\\+84)[ .-]?(?:3|5|7|8|9)(?:[ .-]?\\d){8}(?!\\d)",
+        "(?<!\\d)0(?:3|5|7|8|9)(?:[ .-]?\\d){8}(?!\\d)"
+      ],
+      "diem": 0.85,
+      "ngu_canh": ["số điện thoại", "sđt", "điện thoại", "gọi", "liên hệ", "nhắn"],
+      "them_khi_co_ngu_canh": 0.15,
+      "loai_tru": ["stk", "số tài khoản", "tài khoản ngân hàng", "khiếu nại", "mã giao dịch", "mã hồ sơ", "cccd", "căn cước"],
+      "kiem_tra": ""
+    },
+    {
+      "loai": "CCCD",
+      "mau": ["(?<!\\d)0\\d{2}(?:[ .-]?\\d){9}(?!\\d)"],
+      "diem": 0.35,
+      "ngu_canh": ["cccd", "căn cước", "cmnd", "định danh", "chứng minh", "giấy tờ"],
+      "them_khi_co_ngu_canh": 0.55,
+      "loai_tru": ["khiếu nại", "mã hồ sơ", "stk", "số tài khoản", "tài khoản", "ngân hàng", "mã giao dịch"],
+      "kiem_tra": "ma_tinh_cccd"
+    },
+    {
+      "loai": "BIEN_SO",
+      "mau": ["\\b\\d{2}[A-Z][A-Z0-9]?[ -]\\d{3}(?:\\.\\d{2}|\\d{1,2})\\b"],
+      "diem": 0.9,
+      "ngu_canh": ["biển số", "xe", "bks"],
+      "them_khi_co_ngu_canh": 0.1,
+      "loai_tru": ["khuyến mãi", "mã chuyến"],
+      "kiem_tra": ""
+    },
+    {
+      "loai": "STK",
+      "mau": ["(?<!\\d)\\d{9,15}(?!\\d)"],
+      "diem": 0.2,
+      "ngu_canh": ["stk", "số tài khoản", "tài khoản", "ngân hàng", "chuyển khoản", "chuyển tiền", "nhận thu nhập"],
+      "them_khi_co_ngu_canh": 0.65,
+      "loai_tru": ["khiếu nại", "mã giao dịch", "mã hồ sơ", "cccd", "căn cước", "hotline", "tổng đài", "thẻ"],
+      "cua_so_ngu_canh": 50,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "THE",
+      "mau": ["(?<!\\d)(?:\\d{4}[ -]?){3}\\d{4}(?!\\d)"],
+      "diem": 0.85,
+      "ngu_canh": ["thẻ", "visa", "mastercard", "napas", "atm", "thanh toán", "card"],
+      "them_khi_co_ngu_canh": 0.15,
+      "loai_tru": ["mã giao dịch", "giao dịch", "stk", "số tài khoản", "tài khoản", "khiếu nại", "mã đơn"],
+      "kiem_tra": "luhn"
+    },
+    {
+      "loai": "HO_TEN",
+      "mau": ["\\b(?:Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Đinh|Đoàn|Trịnh|Trương|Mai|Đào|Cao|Lâm|Phùng|Tạ|Tô|Chu|Châu|Hà|Lương|Thái|Tăng|Quách|Nghiêm|Kiều|Triệu|La|Vương|Tống)(?: [A-ZĐÁÀẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬÉÈẺẼẸÊẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÚÙỦŨỤƯỨỪỬỮỰÝỲỶỸỴ][a-zđáàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵ]+){1,3}\\b"],
+      "diem": 0.2,
+      "ngu_canh": ["tài xế ", "khách ", "anh ", "chị ", "ông ", "bà ", "chú ", "cô ", "em ", "tên trên thẻ ", "chủ tài khoản ", "họ tên ", "họ và tên ", "người nhận ", "tên là "],
+      "them_khi_co_ngu_canh": 0.55,
+      "loai_tru": [],
+      "cua_so_ngu_canh": 18,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "DIA_CHI",
+      "mau": ["(?i:\\bsố)\\s+\\d+[A-Za-z]?(?:/\\d+[A-Za-z]?)?(?:\\s+(?:ngõ|hẻm|ngách|kiệt)\\s+\\d+[A-Za-z]?(?:/\\d+[A-Za-z]?)?)?(?:\\s+(?:đường|phố))?(?:\\s+[A-ZĐÁÀẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬÉÈẺẼẸÊẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÚÙỦŨỤƯỨỪỬỮỰÝỲỶỸỴ][a-zđáàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵ]+){2,5}"],
+      "diem": 0.7,
+      "ngu_canh": ["địa chỉ", "đón", "giao hàng", "tới", "ở", "tại", "nhà"],
+      "them_khi_co_ngu_canh": 0.1,
+      "loai_tru": ["cccd", "căn cước", "khiếu nại", "biển số"],
+      "kiem_tra": ""
     }
   ]
 }

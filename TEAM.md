@@ -7,16 +7,16 @@
 ## Thành viên
 
 Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi phần việc ở Lab 5 và Checkpoint 1 vào cột Phân công.
-
+|
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | phamtuan2xx3 | | | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
-| 3 | NguyenQuangDao | | | Người 3 · Vòng đời dữ liệu và tích hợp Charter |
+| 1 | nguyenquangtiep | | | Phân loại và kiểm soát truy cập |
+| 2 | phamtuan2xx3-alt | Phạm Quang Tuấn | 2A202603824 | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
+| 3 | | | | |
 
 ## Phân công ba đầu việc
 
-Người 2 là @phamtuan2xx3, Người 3 là @NguyenQuangDao; Người 1 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
+Người 2 là @phamtuan2xx3-alt; Người 1 và Người 3 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
 
 ### Người 1 · Phân loại và kiểm soát truy cập (40 điểm Lab)
 
@@ -26,7 +26,7 @@ Người 2 là @phamtuan2xx3, Người 3 là @NguyenQuangDao; Người 1 chờ �
 - Checkpoint 1: lấy RACI thật từ fork Ngày 2, viết mục Vai trò trong Charter; cung cấp nội dung phân loại và truy cập cho mục Ngày 5.
 - Nghiệm thu: đủ 20 trường và 16 ô quyền hợp lệ, giải thích được cả 10 yêu cầu, owner khớp RACI. Lưu ý mã nguồn có kiểm `muc_dich_duoc_phep` theo danh sách phân cách bằng dấu `;`, dù handout 13 ghi cột này chỉ để đọc.
 
-### Người 2 · @phamtuan2xx3 · Nhận diện và che dữ liệu (45 điểm Lab)
+### Người 2 · @phamtuan2xx3-alt · Nhận diện và che dữ liệu (45 điểm Lab)
 
 - Hoàn thiện `ngay-05/nhan-dien.json`: EMAIL, SDT, CCCD, BIEN_SO, STK, THE; HO_TEN và DIA_CHI là phần mở rộng nếu còn thời gian.
 - Chạy `py scripts/quet_pii.py` trước và sau khi sửa; phân tích báo nhầm, bỏ sót trên tập dev. Ghi Precision, Recall, F1 và nguồn regex đúng thực tế vào Chặng 1 trong `ngay-05/lab-5.md`.
@@ -55,12 +55,12 @@ Người 2 là @phamtuan2xx3, Người 3 là @NguyenQuangDao; Người 1 chờ �
 
 Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Người đọc** (đọc to yêu cầu, giữ giờ, đối chiếu luật trên slide), **Người chạy** (chạy script, ghi kết quả vào `ngay-05/lab-5.md`).
 
-| Phần | Người gõ | Người đọc | Người chạy |
-|---|---|---|---|
-| Chu trình 1 · phân loại | | | |
-| Chu trình 2 · truy cập | | | |
-| Chu trình 3 · bảo vệ và vòng đời | | | |
-| Lab 5 | | | |
+| Phần                             | Người gõ | Người đọc | Người chạy |
+| -------------------------------- | -------- | --------- | ---------- |
+| Chu trình 1 · phân loại          |          |           |            |
+| Chu trình 2 · truy cập           |          |           |            |
+| Chu trình 3 · bảo vệ và vòng đời |          |           |            |
+| Lab 5                            |          |           |            |
 
 ## INDIVIDUAL
 
@@ -71,7 +71,17 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Việc đã làm: Điền lịch lưu giữ cho 10 tập dữ liệu trong `ngay-05/lich-luu-giu.csv`, chạy `scripts/kiem_luu_giu.py` để hoàn thiện Chặng 4 trong `ngay-05/lab-5.md`, chép mục Lineage và chất lượng dữ liệu từ fork Ngày 4 sang Charter và cập nhật phần liên quan trong `capstone/checkpoint-1.md`.
 - Điều học được: Phân biệt được dữ liệu có sàn luật (như thiết bị GSHT theo TT 71/2024/TT-BCA hay chứng từ ghi sổ 10 năm theo NĐ 174/2016/NĐ-CP) với dữ liệu thu từ app (`diem_gps_tho`), hiểu cách lệnh giữ pháp lý chặn xóa khi hết hạn và lý do Data Owner nghiệp vụ phải là người ký lệnh xóa thay vì IT.
 
+### @phamtuan2xx3-alt
+
+- Việc đã làm: Xây dựng và tinh chỉnh bộ nhận diện dữ liệu cá nhân trong `ngay-05/nhan-dien.json` (đạt F1 = 1.00 trên tập dev cho cả 6 loại bắt buộc và 2 loại mở rộng), thiết lập `ngay-05/chinh-sach-che.json` cho Nhà khoa học dữ liệu, xuất `ket-qua/chat_kiem_da_che.csv` bằng khóa ngoài repo, hoàn thiện Chặng 1–2 trong `ngay-05/lab-5.md`, và cập nhật mục `Glossary & catalog` trong `capstone/van-hanh/charter-v0.md` từ số liệu thực tế của fork Ngày 3 (`K5-L3-Track5-DAY03-GI-MetadataCatalog`).
+- Điều học được: Phân biệt được đánh đổi giữa precision và recall khi che dữ liệu cá nhân, cách kết hợp ngữ cảnh, từ loại trừ và kiểm tra Luhn/mã tỉnh để lọc bẫy dãy số nội bộ, cũng như lý do chỉ nên dùng `token` tất định cho trường cần nối bảng và giữ khóa tách biệt với người nhận dữ liệu.
+
 ### @ten-github
 
 - Việc đã làm:
 - Điều học được:
+
+### @nguyenquangtiep
+
+- Việc đã làm: Phân loại 20 trường dữ liệu của CaseCo theo lớp bảo mật nội bộ và loại dữ liệu cá nhân; xây dựng ma trận truy cập gồm 16 quy tắc, kết hợp RBAC và ABAC; kiểm thử 10 yêu cầu truy cập với kết quả 5 cấp quyền và 5 từ chối; đánh giá kết quả và hoàn thành báo cáo Chặng 3.
+- Điều học được: Hiểu sự khác biệt giữa phân loại bảo mật nội bộ và phân loại dữ liệu cá nhân theo pháp luật; biết áp dụng nguyên tắc đặc quyền tối thiểu, mặc định từ chối, kiểm soát truy cập theo mục đích và tách nhiệm vụ. Nhận ra rằng phân quyền theo lớp dữ liệu vẫn có nguy cơ cấp quyền quá mức nếu không bổ sung kiểm soát theo từng dòng và từng cột.
