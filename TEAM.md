@@ -1,7 +1,7 @@
 # TEAM · Track 5 · Day 05
 
 - **Tên nhóm**
-- **Lớp**
+- **Lớp:** K5-L3-Track5
 - **Nhóm chấm chéo Checkpoint 1 của chúng tôi**
 
 ## Thành viên
@@ -12,11 +12,11 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 |---:|---|---|---|---|
 | 1 | | | | |
 | 2 | phamtuan2xx3 | | | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
-| 3 | | | | |
+| 3 | NguyenQuangDao | | | Người 3 · Vòng đời dữ liệu và tích hợp Charter |
 
 ## Phân công ba đầu việc
 
-Người 2 là @phamtuan2xx3; Người 1 và Người 3 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
+Người 2 là @phamtuan2xx3, Người 3 là @NguyenQuangDao; Người 1 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
 
 ### Người 1 · Phân loại và kiểm soát truy cập (40 điểm Lab)
 
@@ -35,7 +35,7 @@ Người 2 là @phamtuan2xx3; Người 1 và Người 3 chờ điền tên GitHu
 - Checkpoint 1: lấy glossary/catalog và baseline thật từ fork Ngày 3, viết mục Glossary & catalog; cung cấp nội dung kỹ thuật bảo vệ và quản lý khóa cho mục Ngày 5.
 - Nghiệm thu: đủ sáu loại bắt buộc, có số đo dev trước/sau, chính sách che đủ các loại nhận diện và lý do theo người nhận. Mục tiêu F1 tập kiểm ≥ 0,95 theo rubric; nhóm không có nhãn tập kiểm nên không tự khẳng định đạt điểm này hoặc chỉnh mẫu để khớp riêng tập kiểm.
 
-### Người 3 · Vòng đời dữ liệu và tích hợp Charter (15 điểm Lab + tích hợp Checkpoint)
+### Người 3 · @NguyenQuangDao · Vòng đời dữ liệu và tích hợp Charter (15 điểm Lab + tích hợp Checkpoint)
 
 - Hoàn thiện `ngay-05/lich-luu-giu.csv` cho 10 tập: thời hạn tháng, căn cứ, hành động hết hạn và owner nghiệp vụ; giữ `tinh_tu=cuoi_nam_tao` theo mô hình lab.
 - Kiểm tra văn bản và điều khoản cho các tập có sàn luật; trường hợp chưa chắc ghi câu hỏi cho Pháp chế. Phân biệt GPS của app với GSHT và tôn trọng giữ pháp lý.
@@ -65,6 +65,11 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Ngư
 ## INDIVIDUAL
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
+
+### @NguyenQuangDao
+
+- Việc đã làm: Điền lịch lưu giữ cho 10 tập dữ liệu trong `ngay-05/lich-luu-giu.csv`, chạy `scripts/kiem_luu_giu.py` để hoàn thiện Chặng 4 trong `ngay-05/lab-5.md`, chép mục Lineage và chất lượng dữ liệu từ fork Ngày 4 sang Charter và cập nhật phần liên quan trong `capstone/checkpoint-1.md`.
+- Điều học được: Phân biệt được dữ liệu có sàn luật (như thiết bị GSHT theo TT 71/2024/TT-BCA hay chứng từ ghi sổ 10 năm theo NĐ 174/2016/NĐ-CP) với dữ liệu thu từ app (`diem_gps_tho`), hiểu cách lệnh giữ pháp lý chặn xóa khi hết hạn và lý do Data Owner nghiệp vụ phải là người ký lệnh xóa thay vì IT.
 
 ### @ten-github
 

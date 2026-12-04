@@ -7,10 +7,10 @@
 |---|---|---|
 | Vai trò và RACI (Ngày 2) | … | … |
 | Glossary và catalog (Ngày 3) | … | … |
-| Quy tắc chất lượng, SLA, lineage cột (Ngày 4) | … | … |
+| Quy tắc chất lượng, SLA, lineage cột (Ngày 4) | https://github.com/NguyenQuangDao/K5-L3-Track5-DAY04-2A202603614-NguyenQuangDao-DataQuality/tree/main/capstone/chat-luong | Đủ 15 quy tắc SQL chạy được cho các CDE, SLA 3 mức (2h/8h/24h), lineage 21 cạnh cột và hợp đồng báo trước 14 ngày dựa trên số liệu thật Ngày 4. |
 | Phân loại trường (Ngày 5) | ngay-05/phan-loai-truong.csv | … |
 | Ma trận truy cập (Ngày 5) | ngay-05/ma-tran-truy-cap.csv | … |
-| Lịch lưu giữ (Ngày 5) | ngay-05/lich-luu-giu.csv | … |
+| Lịch lưu giữ (Ngày 5) | ngay-05/lich-luu-giu.csv | Đủ 10 tập dữ liệu, giữ đúng sàn luật (kế toán 120 tháng, vận tải 36 tháng, GSHT 12 tháng, camera lái xe 3 tháng, log 12 tháng), tách GPS app khỏi GSHT, tôn trọng giữ pháp lý và có câu hỏi cho Pháp chế. |
 
 ## Soát chéo owner
 
@@ -18,9 +18,9 @@ Cùng một CDE phải có cùng owner ở mọi nơi. Ghi owner nhóm dùng cho
 
 | CDE | RACI (Ngày 2) | Catalog (Ngày 3) | owners.md (Ngày 4) | phan-loai-truong.csv (Ngày 5) | Khớp? |
 |---|---|---|---|---|---|
-| gia_cuoc_vnd | … | … | … | … | … |
-| trang_thai | … | … | … | … | … |
-| tai_xe_id / hồ sơ tài xế | … | … | … | … | … |
+| gia_cuoc_vnd | … | … | Trưởng khối Tài chính | … | … |
+| trang_thai | … | … | Giám đốc Vận hành | … | … |
+| tai_xe_id / hồ sơ tài xế | … | … | Giám đốc Vận hành | … | … |
 
 ## Điểm yếu nhất nhóm tự thấy
 
