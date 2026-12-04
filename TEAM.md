@@ -12,6 +12,44 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 |---:|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
+| 3 | | | | |
+
+## Phân công ba đầu việc
+
+Chưa có tên thành viên: Người 1, Người 2, Người 3 bên dưới là vị trí để nhóm điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
+
+### Người 1 · Phân loại và kiểm soát truy cập (40 điểm Lab)
+
+- Hoàn thiện `ngay-05/phan-loai-truong.csv`: đủ 20 trường, lớp dữ liệu, loại dữ liệu cá nhân, căn cứ và owner là chức danh nghiệp vụ.
+- Hoàn thiện `ngay-05/ma-tran-truy-cap.csv`: đủ 4 vai trò × 4 lớp; mặc định từ chối, đặc quyền tối thiểu, điều kiện ABAC và mục đích được phép.
+- Chạy `py scripts/kiem_truy_cap.py`; điền Chặng 3 trong `ngay-05/lab-5.md` cho Y01–Y10, giải thích quyết định và một chỗ tách nhiệm vụ.
+- Checkpoint 1: lấy RACI thật từ fork Ngày 2, viết mục Vai trò trong Charter; cung cấp nội dung phân loại và truy cập cho mục Ngày 5.
+- Nghiệm thu: đủ 20 trường và 16 ô quyền hợp lệ, giải thích được cả 10 yêu cầu, owner khớp RACI. Lưu ý mã nguồn có kiểm `muc_dich_duoc_phep` theo danh sách phân cách bằng dấu `;`, dù handout 13 ghi cột này chỉ để đọc.
+
+### Người 2 · Nhận diện và che dữ liệu (45 điểm Lab)
+
+- Hoàn thiện `ngay-05/nhan-dien.json`: EMAIL, SDT, CCCD, BIEN_SO, STK, THE; HO_TEN và DIA_CHI là phần mở rộng nếu còn thời gian.
+- Chạy `py scripts/quet_pii.py` trước và sau khi sửa; phân tích báo nhầm, bỏ sót trên tập dev. Ghi Precision, Recall, F1 và nguồn regex đúng thực tế vào Chặng 1 trong `ngay-05/lab-5.md`.
+- Hoàn thiện `ngay-05/chinh-sach-che.json` theo người nhận; chạy `py scripts/quet_pii.py --tap kiem --che`, đọc soát bản xuất và hoàn thiện Chặng 2.
+- Bàn giao `ket-qua/chat_kiem_da_che.csv`; giữ khóa token ngoài repo và không đưa `ket-qua/phat_hien_kiem.csv` vào bài nộp.
+- Checkpoint 1: lấy glossary/catalog và baseline thật từ fork Ngày 3, viết mục Glossary & catalog; cung cấp nội dung kỹ thuật bảo vệ và quản lý khóa cho mục Ngày 5.
+- Nghiệm thu: đủ sáu loại bắt buộc, có số đo dev trước/sau, chính sách che đủ các loại nhận diện và lý do theo người nhận. Mục tiêu F1 tập kiểm ≥ 0,95 theo rubric; nhóm không có nhãn tập kiểm nên không tự khẳng định đạt điểm này hoặc chỉnh mẫu để khớp riêng tập kiểm.
+
+### Người 3 · Vòng đời dữ liệu và tích hợp Charter (15 điểm Lab + tích hợp Checkpoint)
+
+- Hoàn thiện `ngay-05/lich-luu-giu.csv` cho 10 tập: thời hạn tháng, căn cứ, hành động hết hạn và owner nghiệp vụ; giữ `tinh_tu=cuoi_nam_tao` theo mô hình lab.
+- Kiểm tra văn bản và điều khoản cho các tập có sàn luật; trường hợp chưa chắc ghi câu hỏi cho Pháp chế. Phân biệt GPS của app với GSHT và tôn trọng giữ pháp lý.
+- Chạy `py scripts/kiem_luu_giu.py`; ghi tổng số dòng theo hành động, trả lời bốn câu hỏi và viết Kết luận ở Chặng 4 trong `ngay-05/lab-5.md`. Script mặc định tính tại 2026-12-03; ghi rõ ngày nếu dùng `--ngay` khác.
+- Checkpoint 1: lấy kết quả thật từ fork Ngày 4 để viết mục Lineage và chất lượng dữ liệu; ghép đóng góp của cả ba người thành đủ chín ý mục Ngày 5 trong `capstone/van-hanh/charter-v0.md`.
+- Điền `capstone/checkpoint-1.md`, phối hợp soát owner của ba CDE qua các ngày, gọi tên điểm yếu nhất và cách sửa; thu phần INDIVIDUAL của từng thành viên.
+- Nghiệm thu: đủ 10 lịch có căn cứ và hành động hợp lệ, giải thích giữ pháp lý; Charter đủ bốn mục có bằng chứng thật Ngày 2–4; cả hai lệnh `py -m labkit` và `py -m labkit --checkpoint-1` thành công. Labkit chỉ kiểm hình thức, cần cả nhóm đối chiếu nội dung với RUBRIC.md.
+
+### Thứ tự phối hợp và tránh xung đột
+
+1. Cả nhóm thống nhất owner dựa trên RACI/catalog các ngày trước và người nhận bản đã che. Người 1 bàn giao phân loại sớm vì script truy cập phụ thuộc file này; Người 2 và Người 3 làm phần riêng song song.
+2. Trong `ngay-05/lab-5.md`, Người 2 sửa Chặng 1–2, Người 1 sửa Chặng 3, Người 3 sửa Chặng 4 và Kết luận. Người 3 ghép Charter sau khi nhận nội dung từ hai người còn lại.
+3. Soát chéo vòng: Người 1 đọc phần Người 2, Người 2 đọc phần Người 3, Người 3 đọc phần Người 1. Cùng đối chiếu owner xuyên suốt RACI, catalog, owners.md, phân loại và lịch lưu giữ.
+4. Không sửa `du-lieu/` hoặc công cụ chấm để làm đẹp kết quả. Không tự tạo số liệu Ngày 2–4 khi chưa có fork nguồn. Hoàn tất tự kiểm rồi đẩy lên `main` của fork nhóm theo SUBMISSION.md.
 
 ## Vai trong ba chu trình và Lab 5
 
