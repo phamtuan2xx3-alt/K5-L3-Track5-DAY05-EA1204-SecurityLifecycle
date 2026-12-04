@@ -11,12 +11,12 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | | | | |
-| 2 | | | | |
+| 2 | phamtuan2xx3 | | | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
 | 3 | | | | |
 
 ## Phân công ba đầu việc
 
-Chưa có tên thành viên: Người 1, Người 2, Người 3 bên dưới là vị trí để nhóm điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
+Người 2 là @phamtuan2xx3; Người 1 và Người 3 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
 
 ### Người 1 · Phân loại và kiểm soát truy cập (40 điểm Lab)
 
@@ -26,7 +26,7 @@ Chưa có tên thành viên: Người 1, Người 2, Người 3 bên dưới là
 - Checkpoint 1: lấy RACI thật từ fork Ngày 2, viết mục Vai trò trong Charter; cung cấp nội dung phân loại và truy cập cho mục Ngày 5.
 - Nghiệm thu: đủ 20 trường và 16 ô quyền hợp lệ, giải thích được cả 10 yêu cầu, owner khớp RACI. Lưu ý mã nguồn có kiểm `muc_dich_duoc_phep` theo danh sách phân cách bằng dấu `;`, dù handout 13 ghi cột này chỉ để đọc.
 
-### Người 2 · Nhận diện và che dữ liệu (45 điểm Lab)
+### Người 2 · @phamtuan2xx3 · Nhận diện và che dữ liệu (45 điểm Lab)
 
 - Hoàn thiện `ngay-05/nhan-dien.json`: EMAIL, SDT, CCCD, BIEN_SO, STK, THE; HO_TEN và DIA_CHI là phần mở rộng nếu còn thời gian.
 - Chạy `py scripts/quet_pii.py` trước và sau khi sửa; phân tích báo nhầm, bỏ sót trên tập dev. Ghi Precision, Recall, F1 và nguồn regex đúng thực tế vào Chặng 1 trong `ngay-05/lab-5.md`.
