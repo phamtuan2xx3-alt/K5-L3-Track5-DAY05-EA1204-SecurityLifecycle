@@ -7,16 +7,16 @@
 ## Thành viên
 
 Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi phần việc ở Lab 5 và Checkpoint 1 vào cột Phân công.
-|
+
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | nguyenquangtiep | | | Phân loại và kiểm soát truy cập |
-| 2 | phamtuan2xx3-alt | Phạm Quang Tuấn | 2A202603824 | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
-| 3 | | | | |
+| 2 | phamtuan2xx3-alt | | | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
+| 3 | NguyenQuangDao | | | Người 3 · Vòng đời dữ liệu và tích hợp Charter |
 
 ## Phân công ba đầu việc
 
-Người 2 là @phamtuan2xx3-alt; Người 1 và Người 3 chờ điền tên GitHub vào bảng trên. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
+Người 1 là @nguyenquangtiep, Người 2 là @phamtuan2xx3-alt, Người 3 là @NguyenQuangDao. Đây là phân công trách nhiệm đầu ra; vai Người gõ, Người đọc, Người chạy vẫn luân phiên theo từng chu trình.
 
 ### Người 1 · Phân loại và kiểm soát truy cập (40 điểm Lab)
 
