@@ -1,8 +1,8 @@
 # TEAM · Track 5 · Day 05
 
-- **Tên nhóm**
+- **Tên nhóm:** EA1204
 - **Lớp:** K5-L3-Track5
-- **Nhóm chấm chéo Checkpoint 1 của chúng tôi**
+- **Nhóm chấm chéo Checkpoint 1 của chúng tôi:** Cập nhật theo phân cặp tại lớp
 
 ## Thành viên
 
@@ -57,10 +57,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Ngư
 
 | Phần                             | Người gõ | Người đọc | Người chạy |
 | -------------------------------- | -------- | --------- | ---------- |
-| Chu trình 1 · phân loại          |          |           |            |
-| Chu trình 2 · truy cập           |          |           |            |
-| Chu trình 3 · bảo vệ và vòng đời |          |           |            |
-| Lab 5                            |          |           |            |
+| Chu trình 1 · phân loại          | @nguyenquangtiep | @phamtuan2xx3-alt | @NguyenQuangDao |
+| Chu trình 2 · truy cập           | @phamtuan2xx3-alt | @NguyenQuangDao | @nguyenquangtiep |
+| Chu trình 3 · bảo vệ và vòng đời | @NguyenQuangDao | @nguyenquangtiep | @phamtuan2xx3-alt |
+| Lab 5                            | @nguyenquangtiep · @phamtuan2xx3-alt · @NguyenQuangDao | Luân phiên từng chặng | Luân phiên từng chặng |
 
 ## INDIVIDUAL
 
@@ -75,11 +75,6 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm: Xây dựng và tinh chỉnh bộ nhận diện dữ liệu cá nhân trong `ngay-05/nhan-dien.json` (đạt F1 = 1.00 trên tập dev cho cả 6 loại bắt buộc và 2 loại mở rộng), thiết lập `ngay-05/chinh-sach-che.json` cho Nhà khoa học dữ liệu, xuất `ket-qua/chat_kiem_da_che.csv` bằng khóa ngoài repo, hoàn thiện Chặng 1–2 trong `ngay-05/lab-5.md`, và cập nhật mục `Glossary & catalog` trong `capstone/van-hanh/charter-v0.md` từ số liệu thực tế của fork Ngày 3 (`K5-L3-Track5-DAY03-GI-MetadataCatalog`).
 - Điều học được: Phân biệt được đánh đổi giữa precision và recall khi che dữ liệu cá nhân, cách kết hợp ngữ cảnh, từ loại trừ và kiểm tra Luhn/mã tỉnh để lọc bẫy dãy số nội bộ, cũng như lý do chỉ nên dùng `token` tất định cho trường cần nối bảng và giữ khóa tách biệt với người nhận dữ liệu.
-
-### @ten-github
-
-- Việc đã làm:
-- Điều học được:
 
 ### @nguyenquangtiep
 

@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm EA1204
 
 > Charter này lớn dần qua 13 ngày. **Checkpoint 1 (Ngày 5)** chấm bốn mục: Vai trò (RACI Ngày 2), Glossary & catalog (Ngày 3), Lineage và chất lượng dữ liệu (Ngày 4), Phân loại, truy cập và vòng đời (Ngày 5). Chép ba mục đầu từ fork của các ngày trước. Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -8,7 +8,17 @@
 
 ## Vai trò
 
-Điền ở Ngày 5: chép bảng RACI nhóm làm ở Ngày 2 vào đây (bắt buộc cho Checkpoint 1). Ngày 12 rà lại.
+Bảng RACI 5 quyết định trọng yếu chép từ fork Ngày 2 ([`ngay-02/lab-hoi-dong.md`](https://github.com/Nguyenvantung04/K5-L3-Track5-DAY02-GI-GovernanceCouncil/blob/main/ngay-02/lab-hoi-dong.md)); mỗi quyết định có đúng một chữ `A` là chức danh nghiệp vụ (Data Engineering/IT chỉ giữ vai Custodian):
+
+| Quyết định | TGĐ | CT HĐ | TK VH | TK TC | MKT | Steward | DPO | DE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Đổi hệ số cước theo tuyến | | I | A | C | I | C | | R |
+| Đổi đơn vị tiền hoặc cách tổng hợp doanh thu theo kênh | I | C | I | A | C | C | | R |
+| Dùng số điện thoại hành khách cho SMS khuyến mãi | | I | A | | R | C | C | C |
+| Chia sẻ dữ liệu chuyến đi cho đối tác bên ngoài | I | A | C | | R | C | C | I |
+| Mua công cụ catalog 2 tỷ đồng mỗi năm | A | R | I | C | I | C | C | C |
+
+*Chú thích chức danh:* **TGĐ** Tổng Giám đốc · **CT HĐ** Chủ tịch Hội đồng dữ liệu · **TK VH** Trưởng khối Vận hành (Giám đốc Vận hành) · **TK TC** Trưởng khối Tài chính · **MKT** Trưởng Marketing · **Steward** Steward của mảng dữ liệu · **DPO** Nhân sự bảo vệ dữ liệu cá nhân · **DE** Trưởng Data Engineering (Custodian).
 
 ## Glossary & catalog
 
@@ -34,13 +44,13 @@
 
 ## Phân loại, truy cập và vòng đời
 
-- Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-- Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-- Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-- Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-- Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
-- Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-- Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
+- Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): **Công khai (`CONG_KHAI`)** công bố công khai, lưu chuẩn, không cần mã hóa riêng, được chia sẻ và sử dụng trên công cụ AI công cộng; **Nội bộ (`NOI_BO`)** là dữ liệu tổng hợp nội bộ, lưu và truyền có kiểm soát truy cập theo vai trò, mã hóa đường truyền (TLS), không chia sẻ ra ngoài nếu chưa được phê duyệt, không dán bản thô lên AI công cộng; **Mật (`MAT`)** gồm dữ liệu cá nhân cơ bản và dữ liệu kinh doanh nhạy cảm, mã hóa khi lưu (AES-256) và khi truyền (TLS), chỉ chia sẻ theo đúng nhu cầu công việc ở dạng đã che hoặc token hóa, tuyệt đối không dán dữ liệu chưa ẩn danh lên AI công cộng; **Hạn chế (`HAN_CHE`)** gồm dữ liệu cá nhân nhạy cảm (CCCD, sinh trắc học, sức khỏe, tài chính, tọa độ GPS chi tiết, nội dung chat chứa PII), mã hóa riêng với quản lý khóa nghiêm ngặt, chỉ truy cập khi thỏa điều kiện ABAC/phê duyệt, cấm tuyệt đối đưa lên công cụ AI bên ngoài.
+- Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): Dữ liệu cá nhân cơ bản theo **Nghị định 356/2025/NĐ-CP, Điều 3** (họ tên, SĐT, email, ngày sinh, biển số xe, điểm đánh giá, số CCCD) xếp tối thiểu lớp **Mật** (riêng `so_cccd` nâng lên **Hạn chế** do rủi ro đánh cắp danh tính); dữ liệu cá nhân nhạy cảm theo **Nghị định 356/2025/NĐ-CP, khoản 1 Điều 4** (ảnh CCCD điểm i, ảnh khuôn mặt sinh trắc học điểm đ, khai báo sức khỏe điểm d, thông tin tài chính/thẻ/STK điểm k, dữ liệu vị trí/lịch sử/nội dung chat điểm c, h, l) bắt buộc xếp lớp **Hạn chế** tại [`ngay-05/phan-loai-truong.csv`](../../ngay-05/phan-loai-truong.csv). Các tập dữ liệu nếu thuộc diện **dữ liệu quan trọng / dữ liệu cốt lõi** theo **Luật Dữ liệu 60/2024/QH15** sẽ được Hội đồng dữ liệu và Pháp chế thẩm định bổ sung để áp dụng chuẩn lưu trữ và kiểm soát riêng ở lớp **Hạn chế**.
+- Ai duyệt phân loại một trường mới, và trong bao lâu: Steward miền dữ liệu đề xuất phân loại dựa trên tiêu chí NĐ 356/2025/NĐ-CP; **Data Owner nghiệp vụ** phê duyệt trong vòng **3 ngày làm việc** đối với trường mới thông thường; trường có yếu tố dữ liệu cá nhân nhạy cảm (lớp `HAN_CHE`) hoặc dùng chung nhiều khối cần **DPO / Pháp chế** thẩm định bổ sung trong vòng **5 ngày làm việc** trước khi đưa vào vận hành.
+- Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: CaseCo áp dụng mô hình kết hợp **RBAC + ABAC** theo nguyên tắc mặc định từ chối và đặc quyền tối thiểu tại [`ngay-05/ma-tran-truy-cap.csv`](../../ngay-05/ma-tran-truy-cap.csv) (4 vai trò × 4 lớp, kèm kiểm tra danh sách mục đích `muc_dich_duoc_phep`). Ví dụ điều kiện ABAC: `tong_dai_vien` truy cập lớp `MAT` (`DAY_DU`) hoặc `HAN_CHE` (`CHE`) bắt buộc thỏa đồng thời `co_ticket;trong_ca` — vì vậy yêu cầu `Y09` (có ticket nhưng `ngoai_ca`) bị từ chối tự động.
+- Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: Quyền truy cập dữ liệu lớp **Hạn chế** thực hiện theo **tách nhiệm vụ**: người dùng gửi yêu cầu nêu rõ mục đích → **Data Owner nghiệp vụ** phê duyệt phạm vi và thời hạn (tham vấn DPO khi cần) → **Data Custodian (IT/DE)** cấp quyền kỹ thuật; người yêu cầu không được tự phê duyệt hoặc tự cấp quyền cho chính mình. Rà soát định kỳ quyền lớp `HAN_CHE` **mỗi quý (90 ngày)** và thu hồi ngay trong vòng **24 giờ** khi nhân sự chuyển vị trí hoặc nghỉ việc.
+- Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: Theo chính sách tại [`ngay-05/chinh-sach-che.json`](../../ngay-05/chinh-sach-che.json): lớp **Công khai** không cần che; lớp **Nội bộ** dùng phân quyền theo vai trò và mã hóa truyền/lưu chuẩn; lớp **Mật** mã hóa AES-256 khi lưu và TLS khi truyền, che động khi hiển thị cho vận hành/tổng đài (chỉ mở `DAY_DU` khi đủ `co_ticket;trong_ca`), khi đưa sang phân tích dùng `token` cho trường cần nối bảng (`SDT`) và thay nhãn (`thay`) cho trường định danh khác; lớp **Hạn chế** mã hóa riêng khi lưu, xóa (`xoa`) hoàn toàn `CCCD`/`STK` khỏi bản chat phân tích và chỉ giữ 4 số cuối thẻ (`che:4`) khi cần đối soát thanh toán; bản đã `token` hóa vẫn là dữ liệu giả danh nên không đưa lên công cụ AI công cộng.
+- Khóa token và khóa mã hóa do ai giữ, ở đâu: Khóa `CASECO_KHOA_TOKEN` và khóa mã hóa dữ liệu do bộ phận **An toàn thông tin / Data Custodian (Giám đốc An toàn thông tin & Platform Engineering)** quản lý trong kho bí mật tập trung (**KMS / Secrets Manager**) ngoài mã nguồn và ngoài repo, tách biệt hoàn toàn với chủ sở hữu nghiệp vụ và người nhận dữ liệu phân tích (Nhà khoa học dữ liệu) để ngăn dò ngược giá trị gốc; có ghi nhật ký truy cập và xoay vòng khóa định kỳ.
 - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: Lịch lưu giữ cho 10 tập dữ liệu nằm tại [`ngay-05/lich-luu-giu.csv`](../../ngay-05/lich-luu-giu.csv). Các tập có sàn luật không đặt ngắn hơn sàn (chứng từ kế toán ghi sổ 120 tháng theo NĐ 174/2016/NĐ-CP Điều 13; hợp đồng chuyến đi điện tử 36 tháng theo NĐ 158/2024/NĐ-CP điểm c khoản 2 Điều 18; GSHT 12 tháng và camera người lái xe 3 tháng theo TT 71/2024/TT-BCA khoản 5 Điều 11; nhật ký đăng nhập 12 tháng theo NĐ 53/2022/NĐ-CP khoản 3 Điều 27); tập không có sàn luật đặt theo mục đích sử dụng và công bố trước khi thu theo Luật 19/2023/QH15 Điều 16, 17, 20. Data Owner nghiệp vụ ký lệnh xóa hoặc ẩn danh sau khi kiểm tra không vướng lệnh giữ; Data Engineering/IT thực thi và ghi biên bản/nhật ký xóa (chỉ lưu tên tập, năm, số dòng, thời gian, người duyệt, người chạy, không giữ lại dữ liệu gốc) vào kho nhật ký kiểm toán chỉ đọc. Trưởng ban Pháp chế có quyền đặt và gỡ lệnh giữ pháp lý bằng văn bản; dữ liệu đang giữ pháp lý không được xóa dù đã quá hạn.
 - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: Với `anh_cccd_tai_xe` (DLCN nhạy cảm theo NĐ 356/2025/NĐ-CP điểm i khoản 1 Điều 4), CaseCo cần lưu tối đa bao lâu sau khi tài xế ngừng hợp tác (tính từ ngày nghỉ việc thay vì cuối năm tạo) để đáp ứng kiểm tra hợp đồng/thuế mà không giữ quá mục đích; đồng thời đề nghị xác nhận hạn lưu công bố cho `anh_khuon_mat_tai_xe` (6 tháng), `diem_gps_tho` (6 tháng), `chat_ho_tro` và `ghi_am_tong_dai` (24 tháng).
 
