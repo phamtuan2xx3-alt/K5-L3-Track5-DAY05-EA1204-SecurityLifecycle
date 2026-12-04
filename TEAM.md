@@ -7,10 +7,10 @@
 ## Thành viên
 
 Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi phần việc ở Lab 5 và Checkpoint 1 vào cột Phân công.
-
+                                      |
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
+|   1 | nguyenquangtiep |              |      | Phân loại và kiểm soát truy cập |
 | 2 | phamtuan2xx3-alt | Phạm Quang Tuấn | 2A202603824 | Việc 2: Nhận diện và che dữ liệu; Chặng 1–2 của Lab 5; Glossary & catalog trong Charter |
 | 3 | | | | |
 
@@ -55,12 +55,12 @@ Người 2 là @phamtuan2xx3-alt; Người 1 và Người 3 chờ điền tên G
 
 Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Người đọc** (đọc to yêu cầu, giữ giờ, đối chiếu luật trên slide), **Người chạy** (chạy script, ghi kết quả vào `ngay-05/lab-5.md`).
 
-| Phần | Người gõ | Người đọc | Người chạy |
-|---|---|---|---|
-| Chu trình 1 · phân loại | | | |
-| Chu trình 2 · truy cập | | | |
-| Chu trình 3 · bảo vệ và vòng đời | | | |
-| Lab 5 | | | |
+| Phần                                    | Người gõ | Người đọc | Người chạy |
+| ---------------------------------------- | ----------- | ------------- | ------------- |
+| Chu trình 1 · phân loại              |             |               |               |
+| Chu trình 2 · truy cập                |             |               |               |
+| Chu trình 3 · bảo vệ và vòng đời |             |               |               |
+| Lab 5                                    |             |               |               |
 
 ## INDIVIDUAL
 
@@ -75,3 +75,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm:
 - Điều học được:
+
+### @nguyenquangtiep
+
+- Việc đã làm: Phân loại 20 trường dữ liệu của CaseCo theo lớp bảo mật nội bộ và loại dữ liệu cá nhân; xây dựng ma trận truy cập gồm 16 quy tắc, kết hợp RBAC và ABAC; kiểm thử 10 yêu cầu truy cập với kết quả 5 cấp quyền và 5 từ chối; đánh giá kết quả và hoàn thành báo cáo Chặng 3.
+- Điều học được: Hiểu sự khác biệt giữa phân loại bảo mật nội bộ và phân loại dữ liệu cá nhân theo pháp luật; biết áp dụng nguyên tắc đặc quyền tối thiểu, mặc định từ chối, kiểm soát truy cập theo mục đích và tách nhiệm vụ. Nhận ra rằng phân quyền theo lớp dữ liệu vẫn có nguy cơ cấp quyền quá mức nếu không bổ sung kiểm soát theo từng dòng và từng cột.
