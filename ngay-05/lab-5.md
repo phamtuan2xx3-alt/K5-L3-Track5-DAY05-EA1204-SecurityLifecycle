@@ -32,18 +32,18 @@
 
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
-| Y01 | … | … | … |
-| Y02 | … | … | … |
-| Y03 | … | … | … |
-| Y04 | … | … | … |
-| Y05 | … | … | … |
-| Y06 | … | … | … |
-| Y07 | … | … | … |
-| Y08 | … | … | … |
-| Y09 | … | … | … |
-| Y10 | … | … | … |
+| Y01 | CẤP – DAY_DU | Có. Tổng đài viên cần họ tên và số điện thoại để gọi lại khách, có ticket và đang trong ca. | Không sửa. |
+| Y02 | TỪ CHỐI | Có. Số CCCD tài xế không cần thiết cho mục đích gọi lại khách hàng. | Không sửa. |
+| Y03 | TỪ CHỐI | Có. Không cấp trực tiếp dữ liệu vị trí và giá cước khi chưa có chính sách riêng cho mục đích huấn luyện mô hình giá. | Giữ nguyên ma trận. Đề xuất cung cấp tập dữ liệu phân tích riêng gồm khu vực đón, khoảng cách và giá cước, hạn chế khả năng nhận diện cá nhân. |
+| Y04 | CẤP – TOKEN | Có, với điều kiện hai nguồn sử dụng định danh khách hàng được token hóa nhất quán để nối bảng mà không làm lộ số điện thoại. | Không sửa ma trận. Cần bảo đảm có khóa nối chung giữa hai nguồn. |
+| Y05 | CẤP – CHE | Có điều kiện. Marketing không cần trực tiếp xem email đầy đủ để tạo chiến dịch. | Giữ nguyên ma trận. Bổ sung dịch vụ gửi email và kiểm tra trạng thái đồng ý tiếp thị của từng khách hàng trước khi gửi. |
+| Y06 | TỪ CHỐI | Có. Marketing không cần tọa độ GPS chính xác của hành khách để gửi khuyến mãi. | Không sửa. |
+| Y07 | CẤP – DAY_DU | Có điều kiện. Nhân viên vận hành cần kiểm tra số và ảnh CCCD để duyệt hồ sơ tài xế, có ticket và đang trong ca. | Giữ nguyên ma trận. Trong thực tế cần giới hạn quyền theo từng trường và từng hồ sơ tài xế được giao xử lý. |
+| Y08 | TỪ CHỐI | Có. Yêu cầu truy cập thông tin sức khỏe không có ticket, ngoài ca làm việc và không thuộc mục đích được phép. | Không sửa. |
+| Y09 | TỪ CHỐI | Có. Tổng đài viên có ticket nhưng không đáp ứng điều kiện trong ca làm việc. | Không sửa. |
+| Y10 | CẤP – TONG_HOP | Có. Phân tích doanh thu theo kênh chỉ cần dữ liệu tổng hợp, không cần thông tin cá nhân chi tiết. | Không sửa. |
 
-- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: …
+- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: Trong quy trình cấp quyền truy cập dữ liệu Hạn chế, nhân viên nghiệp vụ gửi yêu cầu và nêu rõ mục đích; Data Owner xem xét, phê duyệt phạm vi và thời hạn truy cập; Data Custodian triển khai quyền theo nội dung đã được phê duyệt; bộ phận kiểm soát nội bộ rà soát nhật ký truy cập. Người yêu cầu không được tự phê duyệt và tự cấp quyền cho mình. Việc tách nhiệm vụ giúp hạn chế lạm dụng quyền, truy cập trái phép và bảo đảm khả năng truy vết trách nhiệm.
 
 ## Chặng 4 · Lịch lưu giữ
 
